@@ -4,6 +4,7 @@ export class Input {
   constructor(canvas) {
     this.canvas = canvas;
     this.held = new Set();
+    this.keyboardHeld = new Set();
     this.pressed = new Set();
     this.mouseDX = 0;
     this.mouseDY = 0;
@@ -23,11 +24,12 @@ export class Input {
       if (e.repeat) return;
       const k = normalizeKey(e);
       this.held.add(k);
+      this.keyboardHeld.add(k);
       this.pressed.add(k);
       if (['Space', 'Tab'].includes(e.code)) e.preventDefault();
     });
-    addEventListener('keyup', (e) => this.held.delete(normalizeKey(e)));
-    addEventListener('blur', () => { this.held.clear(); this.padKeys.clear(); this.mouseFireHeld = false; this.fireHeld = false; });
+    addEventListener('keyup', (e) => { const k = normalizeKey(e); this.keyboardHeld.delete(k); if (!this.padKeys.has(k)) this.held.delete(k); });
+    addEventListener('blur', () => { this.held.clear(); this.keyboardHeld.clear(); this.padKeys.clear(); this.mouseFireHeld = false; this.fireHeld = false; });
 
     addEventListener('mousemove', (e) => {
       if (!this.locked) return;
@@ -69,6 +71,7 @@ export class Input {
     this.padFirePressed = false;
     if (!pad) {
       for (const k of previous) this.held.delete(k);
+      for (const k of this.keyboardHeld) this.held.add(k);
       this.padKeys = next;
       this.activePadIndex = -1;
       this.padAxes = [0, 0, 0, 0];
@@ -90,6 +93,7 @@ export class Input {
     if (this.padAxes[1] > 0.2) next.add('s');
 
     for (const k of previous) this.held.delete(k);
+    for (const k of this.keyboardHeld) this.held.add(k);
     for (const k of next) {
       this.held.add(k);
       if (!previous.has(k)) this.pressed.add(k);
@@ -117,7 +121,7 @@ export class Input {
   }
 
   axis(neg, pos) {
-    const keyboard = (this.held.has(pos) ? 1 : 0) - (this.held.has(neg) ? 1 : 0);
+    const keyboard = (this.keyboardHeld.has(pos) ? 1 : 0) - (this.keyboardHeld.has(neg) ? 1 : 0);
     if (keyboard) return keyboard;
     if (neg === 'a' && pos === 'd') return this.padAxes[0];
     if (neg === 's' && pos === 'w') {
