@@ -39,4 +39,4 @@ The imported source is distributed under the MIT License; see [LICENSE](LICENSE)
 
 ## Quick preview
 
-A GitHub Pages deployment workflow is included in `.github/workflows/deploy-last-run.yml`. Once Pages is enabled for this repository and the workflow succeeds, the game will be available in a browser without installing a local server.
+A GitHub Pages deployment workflow is included in `.github/workflows/deploy-last-run.yml`. GitHub currently blocks the workflow from creating the Pages site automatically. To publish the browser preview, open repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. Then rerun the workflow from the Actions tab. Once it succeeds, the game will be available in a browser without installing a local server.
