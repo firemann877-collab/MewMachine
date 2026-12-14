@@ -24,14 +24,14 @@ jobs:
       - name: Import project and build Windows executable
         shell: bash
         run: |
-          mkdir -p LAST-RUN-NATIVE/build
-          godot --headless --path LAST-RUN-NATIVE --editor --quit
-          godot --headless --path LAST-RUN-NATIVE --export-release "Windows Desktop" LAST-RUN-NATIVE/build/LAST-RUN.exe
-          test -s LAST-RUN-NATIVE/build/LAST-RUN.exe
+          mkdir -p "$GITHUB_WORKSPACE/LAST-RUN-NATIVE/build"
+          godot --headless --path "$GITHUB_WORKSPACE/LAST-RUN-NATIVE" --editor --quit
+          godot --headless --path "$GITHUB_WORKSPACE/LAST-RUN-NATIVE" --export-release "Windows Desktop" "$GITHUB_WORKSPACE/LAST-RUN-NATIVE/build/LAST-RUN.exe"
+          test -s "$GITHUB_WORKSPACE/LAST-RUN-NATIVE/build/LAST-RUN.exe"
       - name: Package Windows game
         shell: bash
         run: |
-          cd LAST-RUN-NATIVE/build
+          cd "$GITHUB_WORKSPACE/LAST-RUN-NATIVE/build"
           zip -9 LAST-RUN-Windows.zip LAST-RUN.exe
       - name: Upload playable Windows build
         uses: actions/upload-artifact@v4
