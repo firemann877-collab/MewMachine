@@ -244,6 +244,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(0.1, (now - last) / 1000);
   last = now;
+  world.input.pollGamepad();
   handleKeys();
   if (!world.manualClock && (world.state === 'play' || world.state === 'dead')) {
     acc += dt;
