@@ -1,0 +1,38 @@
+name: Build LAST RUN for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - last-run-native-build
+    paths:
+      - "LAST-RUN-NATIVE/**"
+      - ".github/workflows/build-last-run.yml"
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Check out game source
+        uses: actions/checkout@v4
+      - name: Import project and build Windows executable
+        shell: bash
+        run: |
+          mkdir -p LAST-RUN-NATIVE/build
+          godot --headless --path LAST-RUN-NATIVE --editor --quit
+          godot --headless --path LAST-RUN-NATIVE --export-release "Windows Desktop" LAST-RUN-NATIVE/build/LAST-RUN.exe
+          test -s LAST-RUN-NATIVE/build/LAST-RUN.exe
+      - name: Package Windows game
+        shell: bash
+        run: |
+          cd LAST-RUN-NATIVE/build
+          zip -9 LAST-RUN-Windows.zip LAST-RUN.exe
+      - name: Upload playable Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: LAST-RUN-Windows
+          path: LAST-RUN-NATIVE/build/LAST-RUN-Windows.zip
+          if-no-files-found: error
+          retention-days: 30
