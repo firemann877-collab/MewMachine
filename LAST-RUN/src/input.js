@@ -9,6 +9,7 @@ export class Input {
     this.mouseDY = 0;
     this.fireHeld = false;
     this.firePressed = false;
+    this.mouseFireHeld = false;
     this.locked = false;
     this.padKeys = new Set();
     this.padAxes = [0, 0, 0, 0];
@@ -25,7 +26,7 @@ export class Input {
       if (['Space', 'Tab'].includes(e.code)) e.preventDefault();
     });
     addEventListener('keyup', (e) => this.held.delete(normalizeKey(e)));
-    addEventListener('blur', () => { this.held.clear(); this.padKeys.clear(); this.fireHeld = false; });
+    addEventListener('blur', () => { this.held.clear(); this.padKeys.clear(); this.mouseFireHeld = false; this.fireHeld = false; });
 
     addEventListener('mousemove', (e) => {
       if (!this.locked) return;
@@ -34,10 +35,11 @@ export class Input {
     });
     addEventListener('mousedown', (e) => {
       if (e.button !== 0 || !this.locked) return;
+      this.mouseFireHeld = true;
       this.fireHeld = true;
       this.firePressed = true;
     });
-    addEventListener('mouseup', (e) => { if (e.button === 0) this.fireHeld = false; });
+    addEventListener('mouseup', (e) => { if (e.button === 0) { this.mouseFireHeld = false; this.fireHeld = this.padFire; } });
 
     document.addEventListener('pointerlockchange', () => {
       this.locked = document.pointerLockElement === canvas;
@@ -77,7 +79,7 @@ export class Input {
     this.padAxes = [dz(a[0] || 0), dz(a[1] || 0), dz(a[2] || 0), dz(a[3] || 0)];
     const buttons = pad.buttons || [];
     const down = i => !!buttons[i]?.pressed || (buttons[i]?.value || 0) > 0.65;
-    const map = [[0,'f'],[1,'Space'],[2,'q'],[3,'1'],[4,'2'],[5,'3'],[8,'Escape'],[9,'Enter'],[10,'ShiftLeft']];
+    const map = [[0,'f'],[1,'Space'],[2,'q'],[3,'1'],[4,'2'],[13,'3'],[8,'Escape'],[9,'Enter'],[10,'ShiftLeft']];
     for (const [i,k] of map) if (down(i)) next.add(k);
     if (this.padAxes[0] < -0.2) next.add('a');
     if (this.padAxes[0] > 0.2) next.add('d');
@@ -99,7 +101,7 @@ export class Input {
     this.padFire = down(5) || triggerFire;
     this.padFirePressed = this.padFire && !this.lastPadFire;
     this.lastPadFire = this.padFire;
-    this.fireHeld = this.fireHeld || this.padFire;
+    this.fireHeld = this.mouseFireHeld || this.padFire;
     this.firePressed = this.firePressed || this.padFirePressed;
   }
 
@@ -108,7 +110,7 @@ export class Input {
     this.firePressed = false;
     this.mouseDX = 0;
     this.mouseDY = 0;
-    this.fireHeld = this.padFire;
+    this.fireHeld = this.mouseFireHeld || this.padFire;
   }
 
   axis(neg, pos) {
