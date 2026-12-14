@@ -12,11 +12,15 @@ on:
 jobs:
   windows:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.3
     steps:
       - name: Check out game source
         uses: actions/checkout@v4
+      - name: Install Godot and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+          include-templates: true
       - name: Import project and build Windows executable
         shell: bash
         run: |
