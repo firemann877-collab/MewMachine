@@ -35,3 +35,8 @@ Then open http://localhost:8000. On Steam Deck, use Desktop Mode and a Chromium-
 ## License and attribution
 
 The imported source is distributed under the MIT License; see [LICENSE](LICENSE). The original project and its author retain their copyright. LAST RUN is an independent adaptation and is not affiliated with Rockstar Games or any other commercial game publisher.
+
+
+## Quick preview
+
+A GitHub Pages deployment workflow is included in `.github/workflows/deploy-last-run.yml`. Once Pages is enabled for this repository and the workflow succeeds, the game will be available in a browser without installing a local server.
