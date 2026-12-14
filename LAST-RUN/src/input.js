@@ -14,6 +14,7 @@ export class Input {
     this.padKeys = new Set();
     this.padAxes = [0, 0, 0, 0];
     this.padConnected = false;
+    this.activePadIndex = -1;
     this.padFire = false;
     this.padFirePressed = false;
     this.lastPadButtons = [];
@@ -64,13 +65,15 @@ export class Input {
     const previous = this.padKeys;
     const next = new Set();
     this.padConnected = !!pad;
+    this.activePadIndex = pad ? pad.index : -1;
     this.padFirePressed = false;
     if (!pad) {
       for (const k of previous) this.held.delete(k);
       this.padKeys = next;
+      this.activePadIndex = -1;
       this.padAxes = [0, 0, 0, 0];
       this.padFire = false;
-      this.fireHeld = false;
+      this.fireHeld = this.mouseFireHeld;
       return;
     }
 
@@ -118,7 +121,8 @@ export class Input {
     if (keyboard) return keyboard;
     if (neg === 'a' && pos === 'd') return this.padAxes[0];
     if (neg === 's' && pos === 'w') {
-      const trigger = (navigator.getGamepads?.()?.[0]?.buttons?.[7]?.value || 0) - (navigator.getGamepads?.()?.[0]?.buttons?.[6]?.value || 0);
+      const pad = this.activePadIndex >= 0 ? navigator.getGamepads?.()?.[this.activePadIndex] : null;
+      const trigger = (pad?.buttons?.[7]?.value || 0) - (pad?.buttons?.[6]?.value || 0);
       return Math.abs(this.padAxes[1]) > 0.01 ? -this.padAxes[1] : Math.max(-1, Math.min(1, trigger));
     }
     return 0;
