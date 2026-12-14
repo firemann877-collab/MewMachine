@@ -18,14 +18,14 @@ From this folder, run:
 python -m http.server 8000
 ```
 
-Then open http://localhost:8000.
+Then open http://localhost:8000. On Steam Deck, use Desktop Mode and a Chromium-based browser for this early browser build. Connect a controller before launching; press a controller button if the browser does not detect it immediately.\n\n## Controller controls (initial mapping)\n\n- Left stick: move / steer\n- Right stick: camera\n- A: enter or exit vehicle\n- B: handbrake on foot / in car\n- X: cycle weapon\n- Y: weapon slot 1; left bumper: slot 2; D-pad down: slot 3\n- Right bumper: fire\n- Right trigger: accelerate; left trigger: brake / reverse\n- Menu / Start: pause or resume
 
 ## Current status — work in progress
 
 - [x] Separate Git branch and LAST-RUN folder created.
 - [x] MIT-licensed gameplay source imported.
 - [x] Game title changed to LAST RUN.
-- [ ] Steam Deck gamepad controls.
+- [x] Initial standard gamepad support (left-stick movement/driving, right-stick camera, A enter/exit, B handbrake, X weapon cycle, right bumper fire, triggers throttle/brake).\n- [ ] Verify mappings and pointer-lock behavior on Steam Deck hardware.
 - [ ] Visual upgrade using properly licensed higher-quality assets.
 - [ ] Steam Deck performance tuning and resolution settings.
 - [ ] Linux/Steam Deck packaging and real-device testing.
