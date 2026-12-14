@@ -1,0 +1,1 @@
+LAST RUN native Godot project. Windows build is produced by .github/workflows/build-last-run.yml. Download the LAST-RUN-Windows artifact from GitHub Actions after a successful run.
