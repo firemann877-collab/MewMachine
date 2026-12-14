@@ -82,7 +82,7 @@ export class Input {
     this.padAxes = [dz(a[0] || 0), dz(a[1] || 0), dz(a[2] || 0), dz(a[3] || 0)];
     const buttons = pad.buttons || [];
     const down = i => !!buttons[i]?.pressed || (buttons[i]?.value || 0) > 0.65;
-    const map = [[0,'f'],[1,'Space'],[2,'q'],[3,'1'],[4,'2'],[13,'3'],[8,'Escape'],[9,'Enter'],[10,'ShiftLeft']];
+    const map = [[0,'f'],[1,'Space'],[2,'q'],[3,'1'],[4,'2'],[13,'3'],[9,'Escape'],[10,'ShiftLeft']];
     for (const [i,k] of map) if (down(i)) next.add(k);
     if (this.padAxes[0] < -0.2) next.add('a');
     if (this.padAxes[0] > 0.2) next.add('d');
